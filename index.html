@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Inspirations with Pastor Bola Adepoju</title>
+<meta name="claude:search" content="A daily devotional page that shows today's reading automatically, with a row of the past week's devotions to revisit. A sunrise sky over hills frames the author's portrait in an arched window, with the key scripture on a cream card. Each entry has a title, Bible reading, teaching, prayer points, a blessing and a wisdom tip, like a morning devotional booklet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Palette: swap for Woman On Purpose brand values if needed */
+:root{color-scheme:light dark;
+--plum:#4a1d45;--plum-deep:#2b0f27;--rose:#c8577a;--gold:#d9a441;--gold-soft:#f6d58b;
+--bg:light-dark(#fffdfb,#1b0e19);--ink:light-dark(#2b1828,#f4eaf0);--soft:light-dark(#735f6e,#c8b4c2);
+--cream:light-dark(#fff8ee,#2b1a24);--blush:light-dark(#fcefef,#2a1622);--line:light-dark(#efdfd8,#3e2637);--head:light-dark(#5a2150,#f6d58b);--fs:17px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 var(--fs)/1.75 Mulish,system-ui,sans-serif;overflow-x:clip}
+.serif,h1,h2{font-family:"Cormorant Garamond",Georgia,serif}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1040px;margin-inline:auto;padding-inline:max(20px,5vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.sky{position:relative;isolation:isolate;color:#fff;padding-bottom:clamp(110px,14vw,150px);
+ background:linear-gradient(180deg,#2f1230 0%,#5b2253 26%,#9b3d68 50%,#dc7a6c 70%,#f5b562 86%,#ffe2a6 100%)}
+.sky svg.hills{position:absolute;left:0;bottom:0;width:100%;height:clamp(120px,18vw,200px);z-index:-1}
+.stars{position:absolute;inset:0 0 55% 0;z-index:-1;background:
+ radial-gradient(1.5px 1.5px at 12% 18%,#fff8,transparent),radial-gradient(1px 1px at 28% 9%,#fff9,transparent),
+ radial-gradient(1.5px 1.5px at 46% 22%,#fff6,transparent),radial-gradient(1px 1px at 64% 12%,#fffa,transparent),
+ radial-gradient(1.5px 1.5px at 82% 20%,#fff7,transparent),radial-gradient(1px 1px at 92% 7%,#fff9,transparent)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:16px;font-size:14px}
+.bar a{color:#f6e3ee;text-decoration:none;font-weight:600}.bar a:hover{color:#fff;text-decoration:underline}
+.tools{display:flex;gap:6px}
+.tools button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:22px;min-width:44px;height:42px;padding:0 14px;font-size:14px;backdrop-filter:blur(6px)}
+.tools button:hover{background:rgba(255,255,255,.24)}
+.hero{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;padding-top:clamp(14px,3vw,34px)}
+.arch{position:relative;justify-self:center;width:min(100%,300px)}
+.arch::before{content:"";position:absolute;left:50%;top:58%;width:170%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:-1;border-radius:50%;
+ background:radial-gradient(circle,rgba(255,240,200,.85) 0%,rgba(255,206,120,.5) 22%,rgba(255,160,100,.18) 45%,rgba(255,150,100,0) 68%)}
+.arch img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:999px 999px 22px 22px;
+ border:3px solid var(--gold-soft);box-shadow:0 24px 50px -18px rgba(40,6,30,.7),0 0 0 8px rgba(255,226,166,.18)}
+.brand{margin:0;font-size:clamp(17px,2.2vw,20px);font-weight:700;color:var(--gold-soft);font-family:Mulish,sans-serif}
+.with{margin:2px 0 0;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(22px,3vw,28px);color:#fff}
+.date{margin-top:clamp(18px,3vw,30px);font-size:14px;font-weight:700;color:#ffe9c4}
+.title{margin:10px 0 0;font-size:clamp(38px,6.4vw,64px);line-height:1.02;font-weight:700;text-shadow:0 2px 18px rgba(60,10,40,.35);text-wrap:balance}
+@media(max-width:720px){.hero{grid-template-columns:1fr;text-align:center;gap:18px}.arch{width:min(46%,170px);grid-row:1}.sky{background:linear-gradient(180deg,#2f1230 0%,#5b2253 30%,#8e3764 60%,#c85f6e 80%,#eb9a66 94%,#ffd59a 100%)}.title{text-shadow:0 2px 14px rgba(60,10,40,.6)}}
+</style>
+<header class="sky">
+  <div class="stars"></div>
+  <div class="wrap bar">
+    <a href="https://www.womanonpurpose.org">← Woman on Purpose</a>
+    <div class="tools">
+      <button id="smaller" aria-label="Smaller text">A−</button>
+      <button id="larger" aria-label="Larger text">A+</button>
+      <button id="share">Share</button>
+    </div>
+  </div>
+  <div class="wrap hero">
+    <figure class="arch" style="margin:0"><img src="bola.jpg" alt="Pastor Bola Adepoju in prayer" width="400" height="500"></figure>
+    <div>
+      <p class="brand">Daily Inspirations</p>
+      <p class="with">with Pastor Bola Adepoju</p>
+      <div class="date" id="date"></div>
+      <h1 class="title" id="title">Loading today's devotion…</h1>
+    </div>
+  </div>
+  <svg class="hills" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 120 C220 70 380 95 560 85 C760 72 900 40 1100 62 C1260 80 1360 70 1440 60 V200 H0Z" fill="#c9708a" opacity=".55"/>
+    <path d="M0 150 C180 112 360 128 540 118 C720 108 860 92 1040 108 C1220 124 1340 112 1440 100 V200 H0Z" fill="#7d2f5c" opacity=".85"/>
+    <path d="M0 176 C240 150 420 166 640 158 C860 150 1040 140 1240 152 C1340 158 1400 160 1440 156 V200 H0Z" fill="var(--bg)"/>
+  </svg>
+</header>
+
+<style>
+.keywrap{position:relative;margin-top:clamp(-120px,-11vw,-90px)}
+.key{margin:0 auto;max-width:780px;background:var(--cream);color:var(--ink);border:1px solid var(--line);border-radius:22px;
+ padding:clamp(24px,4vw,40px) clamp(22px,5vw,56px);text-align:center;box-shadow:0 30px 60px -30px rgba(90,30,70,.45);
+ font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(22px,3vw,28px);line-height:1.45}
+.key:empty{display:none}
+.key small{display:block;font:700 13px/1 Mulish,sans-serif;font-style:normal;color:var(--rose);margin-bottom:14px}
+.key small::before,.key small::after{content:"";display:inline-block;width:28px;height:1px;background:var(--gold);vertical-align:middle;margin:0 10px}
+.key cite{display:block;margin-top:14px;font:700 15px/1.3 Mulish,sans-serif;font-style:normal;color:var(--head)}
+.week{padding-top:clamp(26px,4vw,40px)}
+.week p{margin:0 0 12px;text-align:center;color:var(--soft);font-size:14px;font-weight:700}
+.days{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 8px;justify-content:safe center}
+.days button{flex:0 0 auto;scroll-snap-align:start;width:122px;min-height:82px;padding:10px 12px;border-radius:16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-align:left;line-height:1.3;transition:transform .15s,box-shadow .15s}
+.days button:hover{transform:translateY(-2px);box-shadow:0 10px 20px -12px rgba(90,30,70,.4)}
+.days button[aria-current=true]{background:linear-gradient(160deg,#f5b562,#dc7a6c);border-color:transparent;color:#2b0f27}
+.days b{display:block;font-size:13px}
+.days span{font-size:12px;opacity:.8;margin-top:4px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+</style>
+<div class="wrap keywrap"><blockquote class="key" id="key"></blockquote></div>
+<nav class="wrap week" id="weekBox" aria-label="This week's devotions" hidden>
+  <p>This week</p><div class="days" id="days"></div>
+</nav>
+
+<style>
+main.wrap{max-width:800px;padding-block:clamp(30px,5vw,50px) clamp(48px,7vw,80px)}
+.read{text-align:center;margin:0 0 34px;font-size:15px;color:var(--soft)}
+.read b{display:block;color:var(--rose);font-size:13px;margin-bottom:4px}
+.read span{color:var(--ink);font-weight:600;font-size:16px}
+.teach p{margin:0 0 1.15em}
+.teach p:first-child::first-letter{float:left;font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:3.6em;line-height:.85;margin:.08em .1em 0 0;color:var(--rose)}
+h2{font-size:clamp(28px,4vw,34px);line-height:1.1;margin:52px 0 20px;color:var(--head);text-align:center;font-weight:700}
+h2::after{content:"";display:block;width:120px;height:14px;margin:10px auto 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14'%3E%3Cpath d='M0 7H48M72 7H120' stroke='%23d9a441' stroke-width='1.2'/%3E%3Cpath d='M60 1L66 7L60 13L54 7Z' fill='%23d9a441'/%3E%3Ccircle cx='50' cy='7' r='1.6' fill='%23d9a441'/%3E%3Ccircle cx='70' cy='7' r='1.6' fill='%23d9a441'/%3E%3C/svg%3E") center/contain no-repeat}
+.prayer{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.prayer li{position:relative;padding:14px 18px 14px 48px;border-radius:14px;background:var(--cream);border:1px solid var(--line)}
+.prayer li::before{content:"";position:absolute;left:18px;top:22px;width:12px;height:12px;transform:rotate(45deg);background:linear-gradient(135deg,#f5b562,#dc7a6c);border-radius:2px}
+.prayer li.last{background:none;border-style:dashed;font-style:italic;color:var(--soft)}
+.bless{margin-top:56px;border-radius:26px;padding:clamp(28px,5vw,46px);text-align:center;background:linear-gradient(170deg,var(--blush),var(--cream));border:1px solid var(--line);position:relative;overflow:hidden}
+.bless::before{content:"";position:absolute;left:50%;top:-120px;width:300px;height:240px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(245,181,98,.35),transparent 70%)}
+.bless h2{margin-top:0;position:relative}
+.bless p{position:relative;margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.32em;line-height:1.55;font-weight:500}
+.tip{text-align:center;margin-top:52px}
+.tip h2{margin:0 0 14px;font-size:24px}
+.tip q{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--head);quotes:"\201C" "\201D"}
+.tip cite{display:block;margin-top:12px;font-style:normal;font-weight:700;color:var(--soft);font-size:15px}
+.note{text-align:center;padding:10px 0 20px}
+.note h2{margin-top:0}
+.note button{margin-top:18px;background:linear-gradient(160deg,#f5b562,#dc7a6c);color:#2b0f27;border:0;border-radius:999px;min-height:50px;padding:0 28px;font-weight:700}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--plum-deep);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+<main class="wrap" id="main" aria-live="polite"></main>
+
+<style>
+footer{background:linear-gradient(180deg,#5b2253,#2f1230);color:#f1dde9;text-align:center;padding:36px 20px 40px;font-size:14px}
+footer .serif{font-size:24px;font-style:italic;color:#fff;margin:0}
+footer a{color:var(--gold-soft)}
+</style>
+<footer>
+  <p class="serif">Woman on Purpose</p>
+  <p style="margin:6px 0 0">Transforming Women into God's Champions</p>
+  <p style="margin:4px 0 0"><a href="https://www.womanonpurpose.org">www.womanonpurpose.org</a></p>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const DAY = 86400000;
+const mkDate = (y, m, d) => new Date(y, m - 1, d, 12);   // noon avoids DST edge cases
+const addDays = (dt, n) => new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + n, 12);
+const sameDay = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+const iso = dt => dt.getFullYear() + '-' + pad(dt.getMonth() + 1) + '-' + pad(dt.getDate());
+const parseISO = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? mkDate(+m[1], +m[2], +m[3]) : null; };
+
+// Western Easter (anonymous Gregorian algorithm)
+function easter(y) {
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4;
+  const f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31), day = ((h + l - 7 * m + 114) % 31) + 1;
+  return mkDate(y, month, day);
+}
+// nth weekday of a month (weekday 0 = Sunday)
+function nth(y, month, weekday, n) {
+  const first = mkDate(y, month, 1);
+  return mkDate(y, month, 1 + ((weekday - first.getDay() + 7) % 7) + 7 * (n - 1));
+}
+function floatingFor(dt) {
+  const y = dt.getFullYear(), e = easter(y);
+  const list = {
+    'mothering-sunday': addDays(e, -21), 'palm-sunday': addDays(e, -7), 'good-friday': addDays(e, -2),
+    'easter': e, 'pentecost': addDays(e, 49), 'us-mothers-day': nth(y, 5, 0, 2),
+    'fathers-day': nth(y, 6, 0, 3), 'us-thanksgiving': nth(y, 11, 4, 4)
+  };
+  return Object.keys(list).find(k => sameDay(list[k], dt));
+}
+
+let data = null, today = null, launch = null, current = null;
+
+function entryFor(dt) {
+  if (!data || dt < launch) return null;
+  const f = floatingFor(dt);
+  if (f && data.floating && data.floating[f]) return data.floating[f];
+  return data.days[pad(dt.getMonth() + 1) + '-' + pad(dt.getDate())] || null;
+}
+const dayOfYear = dt => Math.round((dt - mkDate(dt.getFullYear(), 1, 1)) / DAY) + 1;
+const longDate = dt => dt.toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric', year:'numeric'}).toUpperCase();
+
+function renderEntry(dt) {
+  const e = entryFor(dt);
+  current = dt;
+  $('date').textContent = longDate(dt) + '  |  DAY ' + dayOfYear(dt);
+  if (!e) return renderMissing(dt);
+  $('title').textContent = e.title;
+  $('key').innerHTML = e.key_scripture ? '<small>KEY SCRIPTURE</small>' + esc(e.key_scripture.text) + '<cite>' + esc(e.key_scripture.ref) + ' (KJV)</cite>' : '';
+  const prayers = (e.prayer || []).map(p => '<li>' + esc(p) + '</li>').join('') + '<li class="last">' + esc(data.closing_prayer) + '</li>';
+  $('main').innerHTML =
+    '<p class="read"><b>READ</b><span>' + esc(e.read) + '</span></p>' +
+    '<div class="teach">' + (e.teaching || []).map(p => '<p>' + esc(p) + '</p>').join('') + '</div>' +
+    '<h2>Prayer Focus</h2><ul class="prayer">' + prayers + '</ul>' +
+    '<section class="bless"><h2>A Blessing for the Day</h2><p>' + esc(e.blessing) + '</p></section>' +
+    (e.wisdom ? '<section class="tip"><h2>Wisdom Tip</h2><q>' + esc(e.wisdom.text) + '</q><cite>' + esc(e.wisdom.source) + '</cite></section>' : '');
+  document.title = e.title.charAt(0) + e.title.slice(1).toLowerCase() + ' · Daily Inspirations';
+  renderWeek();
+}
+
+function renderMissing(dt) {
+  const before = dt < launch;
+  $('title').textContent = before ? 'Coming January 1' : "Today's devotion is on its way";
+  $('key').innerHTML = '';
+  $('date').textContent = before ? '' : longDate(dt);
+  $('main').innerHTML = '<div class="note"><h2>' + (before ? 'A fresh word every morning' : 'Please check back soon') + '</h2><p>' +
+    (before ? 'Daily Inspirations with Pastor Bola Adepoju begins on ' + launch.toLocaleDateString('en-US', {month:'long', day:'numeric', year:'numeric'}) + '. A new devotion will be waiting here each day.'
+            : 'In the meantime, you can revisit any devotion from this past week below.') +
+    '</p>' + (before ? '<button id="preview">Preview the first week</button>' : '') + '</div>';
+  const pv = $('preview');
+  if (pv) pv.onclick = () => { today = addDays(launch, 5); renderEntry(today); window.scrollTo(0, 0); };
+  renderWeek();
+}
+
+function renderWeek() {
+  const items = [];
+  for (let i = 6; i >= 0; i--) {
+    const dt = addDays(today, -i), e = entryFor(dt);
+    if (e) items.push({dt, e});
+  }
+  $('weekBox').hidden = items.length < 2;
+  $('days').innerHTML = items.map(({dt, e}) => {
+    const label = sameDay(dt, today) ? 'Today' : dt.toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric'});
+    return '<button data-d="' + iso(dt) + '" aria-current="' + sameDay(dt, current) + '"><b>' + esc(label) + '</b><span>' + esc(e.title) + '</span></button>';
+  }).join('');
+  const cur = $('days').querySelector('[aria-current=true]');
+  if (cur) { const box = $('days'); box.scrollLeft = cur.offsetLeft - box.offsetLeft - (box.clientWidth - cur.offsetWidth) / 2; }
+}
+
+$('days').addEventListener('click', ev => {
+  const b = ev.target.closest('button[data-d]');
+  if (!b) return;
+  renderEntry(parseISO(b.dataset.d));
+  history.replaceState(null, '', sameDay(current, today) ? location.pathname : '#d-' + b.dataset.d);
+  window.scrollTo({top: 0, behavior: 'smooth'});
+});
+
+// Text size, remembered per reader
+const sizes = [15, 16, 17, 18, 20, 22];
+let si = 2;
+try { const s = +localStorage.getItem('di-size'); if (sizes.includes(s)) si = sizes.indexOf(s); } catch (e) {}
+const applySize = () => { document.documentElement.style.setProperty('--fs', sizes[si] + 'px'); try { localStorage.setItem('di-size', sizes[si]); } catch (e) {} };
+applySize();
+$('smaller').onclick = () => { si = Math.max(0, si - 1); applySize(); };
+$('larger').onclick = () => { si = Math.min(sizes.length - 1, si + 1); applySize(); };
+
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2200); }
+$('share').onclick = async () => {
+  const url = location.href;
+  const text = $('title').textContent + ' · Daily Inspirations with Pastor Bola Adepoju';
+  try { if (navigator.share) { await navigator.share({title: text, url}); return; } } catch (e) { if (e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(text + '\n' + url); toast('Link copied'); } catch (e) { toast(url); }
+};
+
+function realToday() { const n = new Date(); return mkDate(n.getFullYear(), n.getMonth() + 1, n.getDate()); }
+
+// Pick the day to show: ?preview=YYYY-MM-DD (for review) sets "today"; #d-YYYY-MM-DD opens a day from the past week
+function start() {
+  today = realToday();
+  const q = new URLSearchParams(location.search).get('preview');
+  if (parseISO(q)) today = parseISO(q);
+  let show = today;
+  const h = /^#d-(\d{4}-\d{2}-\d{2})$/.exec(location.hash);
+  if (h) { const d = parseISO(h[1]); if (d && d <= today && d >= addDays(today, -6)) show = d; }
+  renderEntry(show);
+}
+
+// Roll over at the reader's own midnight if the page is left open
+setInterval(() => { const n = realToday(); if (!new URLSearchParams(location.search).get('preview') && !sameDay(n, today)) start(); }, 60000);
+
+const embedded = document.getElementById('embedded-data');
+const load = embedded ? Promise.resolve(JSON.parse(embedded.textContent))
+  : fetch('devotions.json', {cache: 'no-cache'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+load.then(d => { data = d; launch = parseISO(d.launch) || mkDate(2027, 1, 1); start(); })
+    .catch(() => { $('title').textContent = 'We could not load today’s devotion'; $('main').innerHTML = '<div class="note"><p>Please refresh the page in a moment.</p></div>'; });
+}
+</script>
+</body>
+</html>
