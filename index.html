@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daily Inspirations with Pastor Bola Adepoju</title>
-<meta name="claude:search" content="A daily devotional page that shows today's reading automatically, with a row of the past week's devotions to revisit. A sunrise sky over hills frames the author's portrait in an arched window, with the key scripture on a cream card. Each entry has a title, Bible reading, teaching, prayer points, a blessing and a wisdom tip, like a morning devotional booklet.">
+<meta name="claude:search" content="A daily devotional page that shows today's reading automatically, with a row of the past week's devotions to revisit. A sunrise sky over hills frames the author's portrait in an arched window, with the key scripture on a cream card. Each entry has a title, Bible reading, teaching, prayer points, a blessing and a wisdom tip, plus a Bible in One Year reading with the KJV text and a reading tracker, like a morning devotional booklet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
@@ -127,6 +127,23 @@ h2::after{content:"";display:block;width:120px;height:14px;margin:10px auto 0;ba
 .note button{margin-top:18px;background:linear-gradient(160deg,#f5b562,#dc7a6c);color:#2b0f27;border:0;border-radius:999px;min-height:50px;padding:0 28px;font-weight:700}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--plum-deep);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none}
 .toast.on{opacity:1}
+.biy{margin-top:56px;padding-top:34px;border-top:1px solid var(--line)}
+.biy h2{margin-top:0}
+.biy .sub{text-align:center;color:var(--soft);font-size:15px;margin:-6px 0 22px}
+.rd{border:1px solid var(--line);border-radius:16px;background:var(--bg);margin-bottom:12px;overflow:hidden}
+.rd button.ref{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:56px;padding:12px 18px}
+.rd button.ref:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.rd .lab{display:block;font-size:13px;font-weight:700;color:var(--rose)}
+.rd .nm{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:22px;line-height:1.2}
+.rd .go{flex:none;font-size:14px;font-weight:700;color:var(--soft)}
+.rd .txt{padding:4px 20px 18px;font-family:Georgia,serif;font-size:.98em;line-height:1.75}
+.rd .txt h4{font:700 14px Mulish,sans-serif;color:var(--rose);margin:14px 0 6px}
+.rd .txt sup{font:700 11px Mulish,sans-serif;color:var(--gold);margin-right:4px}
+.mark{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;margin-top:20px}
+.mark button{min-height:50px;padding:0 26px;border-radius:999px;border:2px solid var(--gold);background:transparent;color:var(--ink);font-weight:700}
+.mark button[aria-pressed=true]{background:linear-gradient(160deg,#f5b562,#dc7a6c);border-color:transparent;color:#2b0f27}
+.mark span{color:var(--soft);font-size:15px}
+.leap{text-align:center;color:var(--soft)}
 </style>
 <main class="wrap" id="main" aria-live="polite"></main>
 
@@ -201,7 +218,9 @@ function renderEntry(dt) {
     '<div class="teach">' + (e.teaching || []).map(p => '<p>' + esc(p) + '</p>').join('') + '</div>' +
     '<h2>Prayer Focus</h2><ul class="prayer">' + prayers + '</ul>' +
     '<section class="bless"><h2>A Blessing for the Day</h2><p>' + esc(e.blessing) + '</p></section>' +
-    (e.wisdom ? '<section class="tip"><h2>Wisdom Tip</h2><q>' + esc(e.wisdom.text) + '</q><cite>' + esc(e.wisdom.source) + '</cite></section>' : '');
+    (e.wisdom ? '<section class="tip"><h2>Wisdom Tip</h2><q>' + esc(e.wisdom.text) + '</q><cite>' + esc(e.wisdom.source) + '</cite></section>' : '') +
+    '<section class="biy" id="biy"></section>';
+  renderBible(dt);
   document.title = e.title.charAt(0) + e.title.slice(1).toLowerCase() + ' · Daily Inspirations';
   renderWeek();
 }
@@ -214,7 +233,8 @@ function renderMissing(dt) {
   $('main').innerHTML = '<div class="note"><h2>' + (before ? 'A fresh word every morning' : 'Please check back soon') + '</h2><p>' +
     (before ? 'Daily Inspirations with Pastor Bola Adepoju begins on ' + launch.toLocaleDateString('en-US', {month:'long', day:'numeric', year:'numeric'}) + '. A new devotion will be waiting here each day.'
             : 'In the meantime, you can revisit any devotion from this past week below.') +
-    '</p></div>';
+    '</p></div>' + (before ? '' : '<section class="biy" id="biy"></section>');
+  if (!before) renderBible(dt);
   const pv = $('preview');
   if (pv) pv.onclick = () => { today = addDays(launch, 5); renderEntry(today); window.scrollTo(0, 0); };
   renderWeek();
@@ -233,6 +253,54 @@ function renderWeek() {
   }).join('');
   const cur = $('days').querySelector('[aria-current=true]');
   if (cur) { const box = $('days'); box.scrollLeft = cur.offsetLeft - box.offsetLeft - (box.clientWidth - cur.offsetWidth) / 2; }
+}
+
+
+// ---------- Bible in One Year ----------
+let planP = null; const bookCache = {};
+const getPlan = () => planP || (planP = fetch('bible-plan.json').then(r => r.json()).catch(() => null));
+const getBook = n => bookCache[n] || (bookCache[n] = fetch('kjv/' + pad(n) + '.json').then(r => r.json()));
+const groupLabel = (i, r) => i === 0 ? 'Old Testament' : i === 1 ? 'New Testament' : (r[0].startsWith('Proverbs') ? 'Proverbs' : 'Psalms');
+function readSet() { try { return new Set(JSON.parse(localStorage.getItem('di-read') || '[]')); } catch (e) { return new Set(); } }
+function saveSet(s) { try { localStorage.setItem('di-read', JSON.stringify([...s])); } catch (e) {} }
+async function renderBible(dt) {
+  const box = $('biy'); if (!box) return;
+  const key = pad(dt.getMonth() + 1) + '-' + pad(dt.getDate());
+  box.innerHTML = '<h2>Bible in One Year</h2>';
+  if (key === '02-29') { box.innerHTML += '<p class="leap">Leap day: no new reading today. Use it to catch up on any reading you missed, or reread a favorite passage.</p>'; return; }
+  const plan = await getPlan();
+  if (!plan || !plan[key] || $('biy') !== box) return;
+  box.innerHTML = '<h2>Bible in One Year</h2><p class="sub">Read through the whole Bible this year, about 15 minutes a day. Tap a reading to open it (KJV).</p>' +
+    plan[key].map((grp, i) => grp.map((r, j) =>
+      '<div class="rd"><button class="ref" aria-expanded="false" data-g="' + i + '" data-j="' + j + '"><span><span class="lab">' + esc(groupLabel(i, r)) + '</span><span class="nm">' + esc(r[0]) + '</span></span><span class="go">Read</span></button><div class="txt" hidden></div></div>'
+    ).join('')).join('') +
+    '<div class="mark"><button id="markRead" aria-pressed="false">Mark today\u2019s reading as read</button><span id="readCount"></span></div>';
+  box.querySelectorAll('button.ref').forEach(btn => btn.addEventListener('click', async () => {
+    const panel = btn.nextElementSibling, open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open)); panel.hidden = open; btn.querySelector('.go').textContent = open ? 'Read' : 'Close';
+    if (open || panel.dataset.done) return;
+    panel.textContent = 'Loading\u2026';
+    const r = plan[key][+btn.dataset.g][+btn.dataset.j];
+    try {
+      const book = await getBook(r[1]); let html = '';
+      for (let c = r[2][0]; c <= r[3][0]; c++) {
+        const vs = book[c - 1] || [], a = c === r[2][0] ? r[2][1] : 1, b = c === r[3][0] ? r[3][1] : vs.length;
+        if (r[2][0] !== r[3][0] || r[2][1] === 1) html += '<h4>Chapter ' + c + '</h4>';
+        for (let v = a; v <= b; v++) html += '<sup>' + v + '</sup>' + esc(vs[v - 1]) + ' ';
+      }
+      panel.innerHTML = html; panel.dataset.done = '1';
+    } catch (e) { panel.textContent = 'Could not load this passage. Please check your connection and try again.'; }
+  }));
+  const id = iso(dt), mb = $('markRead');
+  const refresh = () => {
+    const s = readSet(), y = String(today.getFullYear());
+    const on = s.has(id); mb.setAttribute('aria-pressed', String(on));
+    mb.textContent = on ? '\u2713 Read' : 'Mark today\u2019s reading as read';
+    const n = [...s].filter(x => x.startsWith(y)).length;
+    $('readCount').textContent = n + ' of 365 days read this year';
+  };
+  mb.addEventListener('click', () => { const s = readSet(); s.has(id) ? s.delete(id) : s.add(id); saveSet(s); refresh(); });
+  refresh();
 }
 
 $('days').addEventListener('click', ev => {
