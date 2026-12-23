@@ -195,7 +195,7 @@ function renderEntry(dt) {
   if (!e) return renderMissing(dt);
   $('title').textContent = e.title;
   $('key').innerHTML = e.key_scripture ? '<small>KEY SCRIPTURE</small>' + esc(e.key_scripture.text) + '<cite>' + esc(e.key_scripture.ref) + ' (KJV)</cite>' : '';
-  const prayers = (e.prayer || []).map(p => '<li>' + esc(p) + '</li>').join('') + '<li class="last">' + esc(data.closing_prayer) + '</li>';
+  const prayers = (e.prayer || []).map(p => '<li>' + esc(p) + '</li>').join('') + '<li class="last">' + esc(e.closing || data.closing_prayer) + '</li>';
   $('main').innerHTML =
     '<p class="read"><b>READ</b><span>' + esc(e.read) + '</span></p>' +
     '<div class="teach">' + (e.teaching || []).map(p => '<p>' + esc(p) + '</p>').join('') + '</div>' +
@@ -214,7 +214,7 @@ function renderMissing(dt) {
   $('main').innerHTML = '<div class="note"><h2>' + (before ? 'A fresh word every morning' : 'Please check back soon') + '</h2><p>' +
     (before ? 'Daily Inspirations with Pastor Bola Adepoju begins on ' + launch.toLocaleDateString('en-US', {month:'long', day:'numeric', year:'numeric'}) + '. A new devotion will be waiting here each day.'
             : 'In the meantime, you can revisit any devotion from this past week below.') +
-    '</p>' + (before ? '<button id="preview">Preview the first week</button>' : '') + '</div>';
+    '</p></div>';
   const pv = $('preview');
   if (pv) pv.onclick = () => { today = addDays(launch, 5); renderEntry(today); window.scrollTo(0, 0); };
   renderWeek();
